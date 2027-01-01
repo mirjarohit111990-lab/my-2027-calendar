@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2027 Life & Productivity Calendar</title>
+<style>
+:root{--navy:#101d35;--navy2:#172945;--silver:#d7dce5;--muted:#68758b;--paper:#f4f6fa;--white:#fff;--line:#dce2eb;--accent:#9aa9bf}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:#172238;font:15px/1.5 system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(120deg,#0d192e,#203957);color:white;padding:26px max(18px,calc((100% - 1180px)/2));}
+.kicker{color:#c5cfdd;letter-spacing:.16em;text-transform:uppercase;font-size:11px}h1{font-size:clamp(28px,5vw,44px);margin:5px 0}.sub{color:#d6deea}
+main{max-width:1180px;margin:22px auto;padding:0 16px}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+button,.tab{border:1px solid var(--line);background:white;color:var(--navy);padding:9px 13px;border-radius:10px;cursor:pointer;font-weight:650}
+button.active,.tab.active{background:var(--navy);color:white;border-color:var(--navy)}
+.panel{display:none}.panel.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;margin-bottom:14px;box-shadow:0 4px 18px #17223808}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f7f9fc;border-radius:12px;padding:14px}.stat b{display:block;font-size:24px;color:var(--navy)}
+.month-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}.dayhead{text-align:center;font-weight:700;color:var(--muted);padding:7px 2px}
+.day{min-height:88px;background:#f8f9fc;border:1px solid var(--line);border-radius:9px;padding:6px;font-size:12px}.day .num{font-weight:800;font-size:14px}.day.today{outline:2px solid #8b9db8}.day.holiday{background:#eef2f8;border-color:#9baac0}.day small{display:block;color:#475a76;margin-top:4px;line-height:1.2}.day.empty{background:transparent;border:0}
+label{display:block;font-weight:650;margin:9px 0 4px}input,textarea,select{width:100%;padding:10px;border:1px solid var(--line);border-radius:9px;font:inherit;background:white}textarea{min-height:75px}
+.row{display:flex;gap:8px;align-items:center}.row>*{flex:1}.list{padding-left:20px}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:99px;background:#e9edf4;padding:3px 9px;font-size:12px;margin:2px}
+.task{display:flex;gap:9px;align-items:flex-start;border-bottom:1px solid #edf0f4;padding:8px 0}.task input{width:auto;margin-top:5px}.progress{height:10px;background:#e8edf4;border-radius:20px;overflow:hidden}.progress>span{display:block;height:100%;background:#334b6b;width:0}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:9px;text-align:left;vertical-align:top}th{color:#52627a;font-size:13px}
+footer{color:var(--muted);font-size:12px;padding:20px 0;text-align:center}
+@media(max-width:700px){.grid{grid-template-columns:1fr 1fr}.day{min-height:70px;padding:4px}.day small{font-size:10px}.calendar{gap:3px}}
+@media print{header{background:#101d35!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.nav,button,.no-print{display:none!important}.panel{display:block!important;page-break-before:always}.card{box-shadow:none;break-inside:avoid}body{background:white}}
+</style>
+<meta name="theme-color" content="#101d35">
+<meta name="description" content="2027 Personal Life & Productivity Calendar — বাংলা + English">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head><body>
+<header><div class="kicker">Personal Operating System · 2027</div><h1>2027 Digital Calendar</h1><div class="sub">পরিকল্পনা • অগ্রগতি • ধারাবাহিকতা &nbsp;|&nbsp; Plan · Progress · Consistency</div></header>
+<main>
+<div class="nav no-print" id="tabs">
+<button class="active" data-tab="overview">Overview</button><button data-tab="annual">Annual Calendar</button><button data-tab="monthly">Monthly Planner</button><button data-tab="daily">Weekly & Daily</button><button data-tab="goals">Goals & Habits</button><button data-tab="holidays">Holidays</button><button data-tab="review">Year Review</button>
+</div>
+<section class="panel active" id="overview">
+<div class="grid">
+<div class="stat"><span class="muted">Year / বছর</span><b>2027</b><span>365 days · 52 weeks</span></div>
+<div class="stat"><span class="muted">Tasks completed</span><b id="taskCount">0</b><span>Saved on this device</span></div>
+<div class="stat"><span class="muted">Habit check-ins</span><b id="habitCount">0</b><span>Daily consistency</span></div>
+</div>
+<div class="card"><h2>2027 Focus / বছরের মূল লক্ষ্য</h2><p>Learn deliberately. Build useful skills. Protect time for study, health, family and rest.</p>
+<div class="pill">Education / পড়াশোনা</div><div class="pill">English / ইংরেজি</div><div class="pill">AI & Technology</div><div class="pill">Business / ব্যবসা</div><div class="pill">Finance / অর্থজ্ঞান</div><div class="pill">Personal Growth</div></div>
+<div class="card"><h2>Quick Notes / দ্রুত নোট</h2><textarea id="quickNotes" placeholder="আজকের গুরুত্বপূর্ণ কথা লিখুন…"></textarea><button onclick="saveNotes()">Save notes</button></div>
+<div class="card"><h2>How to use / ব্যবহার</h2><ol class="list"><li>Monthly Planner-এ মাসের ৩টি প্রধান লক্ষ্য লিখুন।</li><li>Daily section-এ কাজ যোগ করুন এবং শেষ হলে tick দিন।</li><li>Goals & Habits-এ অভ্যাস তৈরি করে প্রতিদিন check-in করুন।</li><li>মাস শেষে Year Review আপডেট করুন।</li></ol><p class="muted">Your entries are stored locally in this browser on this device. Export/backup your notes separately.</p></div>
+</section>
+<section class="panel" id="annual"><div class="card"><h2>Annual Calendar / বার্ষিক ক্যালেন্ডার</h2><div id="yearGrid" class="grid"></div></div></section>
+<section class="panel" id="monthly"><div class="card"><div class="month-head"><h2>Monthly Planner / মাসিক পরিকল্পনা</h2><select id="monthSelect"></select></div><div id="monthCalendar"></div></div>
+<div class="card"><h3>Monthly priorities / মাসের অগ্রাধিকার</h3><label>Top 3 goals</label><textarea id="monthGoals" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea><label>Important dates & deadlines</label><textarea id="monthDates"></textarea><label>Month-end reflection</label><textarea id="monthReflection"></textarea><button onclick="saveMonth()">Save month</button></div></section>
+<section class="panel" id="daily"><div class="card"><h2>Weekly & Daily Planner / দৈনিক পরিকল্পনা</h2><label>Date</label><input type="date" id="taskDate" value="2027-01-01"><label>Task / কাজ</label><input id="taskText" placeholder="e.g. Accountancy revision / ইংরেজি অনুশীলন"><div class="row"><div><label>Category</label><select id="taskCat"><option>Study</option><option>English</option><option>AI & Tech</option><option>Business</option><option>Finance</option><option>Personal</option><option>Other</option></select></div><div><label>Priority</label><select id="taskPriority"><option>High</option><option>Medium</option><option>Low</option></select></div></div><button onclick="addTask()">Add task</button><h3>My tasks / আমার কাজ</h3><div id="taskList"></div></div></section>
+<section class="panel" id="goals"><div class="card"><h2>Goal Tracker / লক্ষ্য ট্র্যাকার</h2><label>New goal</label><input id="goalText" placeholder="e.g. Improve English communication"><button onclick="addGoal()">Add goal</button><div id="goalList"></div></div>
+<div class="card"><h2>Habit Tracker / অভ্যাস ট্র্যাকার</h2><p class="muted">Daily check-in — choose the date and mark what you completed.</p><label>Date</label><input type="date" id="habitDate" value="2027-01-01"><div id="habitList"></div><label>Add a habit</label><div class="row"><input id="newHabit" placeholder="e.g. Read for 20 minutes"><button onclick="addHabit()">Add habit</button></div></div></section>
+<section class="panel" id="holidays"><div class="card"><h2>West Bengal Holidays 2027 / ছুটির তালিকা</h2><p class="muted">Based on West Bengal Finance Department Notification No. 4418-F(P2), dated 03-12-2026. Dates for moon-dependent festivals may change. Some Saturday holidays apply only to offices where Saturday is not a full holiday. School/college calendars may differ.</p><input id="holidaySearch" placeholder="Search holiday / ছুটি খুঁজুন" oninput="renderHolidays()"><div style="overflow:auto"><table><thead><tr><th>Date</th><th>Day</th><th>Occasion</th><th>Note</th></tr></thead><tbody id="holidayRows"></tbody></table></div></div></section>
+<section class="panel" id="review"><div class="card"><h2>Yearly Progress Report / বার্ষিক অগ্রগতি</h2><p>Update your review at the end of each month.</p><div class="grid"><div class="stat"><span class="muted">Tasks done</span><b id="reviewTasks">0</b></div><div class="stat"><span class="muted">Habits checked</span><b id="reviewHabits">0</b></div><div class="stat"><span class="muted">Goals listed</span><b id="reviewGoals">0</b></div></div><label>Biggest achievement / বড় সাফল্য</label><textarea id="achievement"></textarea><label>What did I learn? / কী শিখলাম?</label><textarea id="learned"></textarea><label>What should improve? / কী উন্নতি দরকার?</label><textarea id="improve"></textarea><button onclick="saveReview()">Save yearly review</button><p class="muted" id="savedMsg"></p></div></section>
+<footer>2027 · Premium Navy Blue + Silver · বাংলা + English · Personal planner, not an official school calendar.</footer>
+</main>
+<script>
+const months=["January","February","March","April","May","June","July","August","September","October","November","December"];
+const bn=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const hols=[{"name": "New Year's Day", "date": "2027-01-01", "note": "Public holiday"}, {"name": "Birthday of Swami Vivekananda", "date": "2027-01-12", "note": "Public holiday"}, {"name": "Netaji's Birthday", "date": "2027-01-23", "note": "Public holiday; Saturday condition applies"}, {"name": "Republic Day", "date": "2027-01-26", "note": "Public holiday"}, {"name": "Saraswati Puja (Sree Panchami)", "date": "2027-02-11", "note": "Public holiday"}, {"name": "Eid-Ul-Fitr", "date": "2027-03-10", "note": "Moon sighting; may change"}, {"name": "Doljatra", "date": "2027-03-22", "note": "Public holiday"}, {"name": "Holi", "date": "2027-03-23", "note": "State government holiday"}, {"name": "Good Friday", "date": "2027-03-26", "note": "Public holiday"}, {"name": "Dr. B. R. Ambedkar Jayanti", "date": "2027-04-14", "note": "Public holiday"}, {"name": "Bengali New Year (Nababarsha)", "date": "2027-04-15", "note": "Public holiday"}, {"name": "Ram Navami", "date": "2027-04-15", "note": "Public holiday; same date"}, {"name": "Mahavir Jayanti", "date": "2027-04-19", "note": "Public holiday"}, {"name": "May Day", "date": "2027-05-01", "note": "Public holiday; Saturday condition applies"}, {"name": "Id-Ud-Zoha (Bakrid)", "date": "2027-05-17", "note": "Moon sighting; may change"}, {"name": "Buddha Purnima", "date": "2027-05-20", "note": "Public holiday"}, {"name": "Muharram", "date": "2027-06-16", "note": "Moon sighting; may change"}, {"name": "Syama Prasad Mookerjee Jayanti", "date": "2027-07-06", "note": "Public holiday"}, {"name": "Rathayatra", "date": "2027-07-05", "note": "State government holiday"}, {"name": "Rakhi Bandhan", "date": "2027-08-17", "note": "State government holiday"}, {"name": "Janmastami", "date": "2027-08-25", "note": "Public holiday"}, {"name": "Viswakarma Puja", "date": "2027-09-17", "note": "State government holiday"}, {"name": "Mahalaya", "date": "2027-09-29", "note": "Public holiday"}, {"name": "Gandhi Jayanti", "date": "2027-10-02", "note": "Public holiday; Saturday condition applies"}, {"name": "Durga Puja - Maha Shashthi", "date": "2027-10-05", "note": "State government holiday"}, {"name": "Durga Puja - Maha Saptami", "date": "2027-10-06", "note": "Public holiday"}, {"name": "Durga Puja - Maha Ashtami", "date": "2027-10-07", "note": "Public holiday"}, {"name": "Durga Puja - Maha Nabami", "date": "2027-10-08", "note": "Public holiday"}, {"name": "Durga Puja - Additional day", "date": "2027-10-11", "note": "State government holiday"}, {"name": "Lakshmi Puja", "date": "2027-10-15", "note": "Public holiday"}, {"name": "Kali Puja", "date": "2027-10-28", "note": "Public holiday"}, {"name": "Kali Puja - Additional day", "date": "2027-10-29", "note": "State government holiday"}, {"name": "Chhat Puja", "date": "2027-11-04", "note": "Public holiday"}, {"name": "Chhat Puja - Additional day", "date": "2027-11-05", "note": "State government holiday"}, {"name": "Birsa Munda Jayanti", "date": "2027-11-15", "note": "State government holiday"}, {"name": "Christmas Day", "date": "2027-12-25", "note": "Public holiday; Saturday condition applies"}, {"name": "Shab-e-Barat", "date": "2027-01-24", "note": "Falls on Sunday; observance note"}, {"name": "Independence Day", "date": "2027-08-15", "note": "Falls on Sunday"}, {"name": "Durga Puja - Bijoya Dashami", "date": "2027-10-10", "note": "Falls on Sunday"}, {"name": "Bhratridwitiya", "date": "2027-10-31", "note": "Falls on Sunday"}, {"name": "Guru Nanak Jayanti", "date": "2027-11-14", "note": "Falls on Sunday"}, {"name": "Karam Puja", "date": "", "note": "Date to be notified separately"}];
+const key="planner2027_v1";
+let db=JSON.parse(localStorage.getItem(key)||'{"tasks":[],"goals":[],"habits":["Study / পড়াশোনা","English practice / ইংরেজি","Read / পড়া"],"checks":{},"months":{},"notes":"","review":{}}');
+function save(){localStorage.setItem(key,JSON.stringify(db));refreshStats()}
+function refreshStats(){let done=db.tasks.filter(t=>t.done).length;let checks=Object.values(db.checks).reduce((a,x)=>a+x.length,0);document.getElementById("taskCount").textContent=done;document.getElementById("habitCount").textContent=checks;document.getElementById("reviewTasks").textContent=done;document.getElementById("reviewHabits").textContent=checks;document.getElementById("reviewGoals").textContent=db.goals.length}
+document.querySelectorAll("#tabs button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#tabs button").forEach(x=>x.classList.remove("active"));document.querySelectorAll(".panel").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById(b.dataset.tab).classList.add("active")});
+function monthHtml(m){let first=new Date(2027,m,1),offset=(first.getDay()+6)%7,days=new Date(2027,m+1,0).getDate();let s='<div class="calendar">'+["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].map(x=>'<div class="dayhead">'+x+'</div>').join("");for(let i=0;i<offset;i++)s+='<div class="day empty"></div>';for(let d=1;d<=days;d++){let ds=`2027-${String(m+1).padStart(2,"0")}-${String(d).padStart(2,"0")}`,h=hols.filter(x=>x.date===ds);s+=`<div class="day ${h.length?'holiday':''}"><span class="num">${d}</span>${h.map(x=>'<small>'+x.name+'</small>').join("")}</div>`}return s+'</div>'}
+document.getElementById("monthSelect").innerHTML=months.map((m,i)=>`<option value="${i}">${m} · ${bn[i]}</option>`).join("");
+function loadMonth(){let m=+document.getElementById("monthSelect").value;document.getElementById("monthCalendar").innerHTML=monthHtml(m);let x=db.months[m]||{};monthGoals.value=x.goals||"";monthDates.value=x.dates||"";monthReflection.value=x.reflection||""}
+document.getElementById("monthSelect").onchange=loadMonth;
+function saveMonth(){let m=+monthSelect.value;db.months[m]={goals:monthGoals.value,dates:monthDates.value,reflection:monthReflection.value};save();alert("Saved / সংরক্ষিত")}
+function addTask(){let t=taskText.value.trim();if(!t)return;db.tasks.push({id:Date.now(),date:taskDate.value,text:t,cat:taskCat.value,priority:taskPriority.value,done:false});taskText.value="";save();renderTasks()}
+function renderTasks(){taskList.innerHTML=db.tasks.map(t=>`<div class="task"><input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})"><div><b>${esc(t.text)}</b><div class="muted">${t.date} · ${t.cat} · ${t.priority}</div></div><button onclick="deleteTask(${t.id})">×</button></div>`).join("")||'<p class="muted">No tasks yet / এখনও কোনো কাজ নেই।</p>'}
+function toggleTask(id){let t=db.tasks.find(x=>x.id===id);t.done=!t.done;save();renderTasks()}
+function deleteTask(id){db.tasks=db.tasks.filter(x=>x.id!==id);save();renderTasks()}
+function addGoal(){let g=goalText.value.trim();if(!g)return;db.goals.push({text:g,done:false});goalText.value="";save();renderGoals()}
+function renderGoals(){goalList.innerHTML=db.goals.map((g,i)=>`<div class="task"><input type="checkbox" ${g.done?'checked':''} onchange="db.goals[${i}].done=this.checked;save()"><div>${esc(g.text)}</div><button onclick="db.goals.splice(${i},1);save();renderGoals()">×</button></div>`).join("")||'<p class="muted">Add a goal to begin.</p>'}
+function addHabit(){let h=newHabit.value.trim();if(!h)return;db.habits.push(h);newHabit.value="";save();renderHabits()}
+function renderHabits(){let d=habitDate.value;let checked=db.checks[d]||[];habitList.innerHTML=db.habits.map((h,i)=>`<div class="task"><input type="checkbox" ${checked.includes(i)?'checked':''} onchange="toggleHabit('${d}',${i},this.checked)"><div>${esc(h)}</div></div>`).join("")}
+function toggleHabit(d,i,on){let a=db.checks[d]||[];db.checks[d]=on?[...new Set([...a,i])]:a.filter(x=>x!==i);save()}
+habitDate.onchange=renderHabits;
+function renderHolidays(){let q=holidaySearch.value.toLowerCase();holidayRows.innerHTML=hols.filter(x=>(x.name+x.note+x.date).toLowerCase().includes(q)).map(x=>`<tr><td>${x.date||"TBA"}</td><td>${x.date?new Date(x.date+"T12:00:00").toLocaleDateString("en-IN",{weekday:"long"}):"—"}</td><td>${esc(x.name)}</td><td>${esc(x.note)}</td></tr>`).join("")}
+function saveNotes(){db.notes=quickNotes.value;save();alert("Saved")}
+function saveReview(){db.review={achievement:achievement.value,learned:learned.value,improve:improve.value};save();savedMsg.textContent="Saved / সংরক্ষিত"}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function buildYear(){yearGrid.innerHTML=months.map((m,i)=>`<div class="card"><b>${m} · ${bn[i]}</b>${monthHtml(i)}</div>`).join("")}
+function init(){buildYear();loadMonth();renderTasks();renderGoals();renderHabits();renderHolidays();quickNotes.value=db.notes||"";achievement.value=db.review.achievement||"";learned.value=db.review.learned||"";improve.value=db.review.improve||"";refreshStats()}
+init();
+</script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js").catch(err => console.warn("Offline support unavailable", err));
+  });
+}
+</script>
+</body></html>
