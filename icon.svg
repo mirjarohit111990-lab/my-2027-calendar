@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<rect width="512" height="512" rx="112" fill="#101d35"/>
+<rect x="96" y="90" width="320" height="332" rx="34" fill="#f4f6fa" stroke="#cbd3df" stroke-width="12"/>
+<path d="M96 160h320" stroke="#9aa9bf" stroke-width="18"/>
+<path d="M176 72v58M336 72v58" stroke="#d7dce5" stroke-width="24" stroke-linecap="round"/>
+<g fill="#243b5c"><rect x="140" y="205" width="52" height="42" rx="9"/><rect x="230" y="205" width="52" height="42" rx="9"/><rect x="320" y="205" width="52" height="42" rx="9"/><rect x="140" y="278" width="52" height="42" rx="9"/><rect x="230" y="278" width="52" height="42" rx="9"/><rect x="320" y="278" width="52" height="42" rx="9"/></g>
+<text x="256" y="385" text-anchor="middle" font-family="Arial,sans-serif" font-size="52" font-weight="700" fill="#101d35">2027</text>
+</svg>
